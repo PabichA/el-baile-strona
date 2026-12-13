@@ -46,20 +46,26 @@ tabButtons.forEach((btn) => {
   });
 });
 
+const navbar = document.getElementById("navbar");
+
 document.querySelectorAll("[data-tab-link]").forEach((link) => {
   link.addEventListener("click", (e) => {
     const tabId = link.getAttribute("data-tab-link");
     if (!tabId) return;
     const hash = link.getAttribute("href");
     const target = hash && hash.startsWith("#") && hash.length > 1 ? document.querySelector(hash) : null;
+    const activePanel = document.getElementById(tabId);
+    const isFirstSection = !target || hash === "#hero" || activePanel?.querySelector("section") === target;
+
     e.preventDefault();
-    activateTab(tabId, { scrollTop: false });
-    if (target && hash !== "#hero") {
+    activateTab(tabId, { scrollTop: isFirstSection });
+
+    if (!isFirstSection && target) {
       requestAnimationFrame(() => {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        const navOffset = (navbar?.offsetHeight || 76) + 16;
+        const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset);
+        window.scrollTo({ top: targetTop, behavior: "smooth" });
       });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   });
 });
