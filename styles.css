@@ -719,6 +719,13 @@ a {
   border: 0;
 }
 
+.video-fallback {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.92rem;
+  color: var(--cyan);
+}
+
 /* Map */
 .map-box {
   margin-top: 18px;
