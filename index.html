@@ -32,6 +32,7 @@
       <nav class="navbar__links" id="navLinks">
         <a href="#o-nas">O klubie</a>
         <a href="#wydarzenie">ICE ICE ZUMBA</a>
+        <a href="#galeria">Galeria</a>
         <a href="#wideo">Wideo</a>
         <a href="#zarzad">Zarząd</a>
         <a href="#faq">FAQ</a>
@@ -159,6 +160,38 @@
               🎟️ Dla członków stowarzyszenia El Baile Dance Academy przewidziane są specjalne zniżki na wydarzenia klubowe.
             </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section" id="galeria">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">Atmosfera</span>
+          <h2 class="section__title">Galeria <span class="gradient-text">wydarzeń i ekipy</span></h2>
+          <p class="section__desc">Zdjęcia grupowe, plakaty i ujęcia z naszych wydarzeń. Kliknij, aby powiększyć.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/937286698_18254158042311543_2278653823068842205_n.jpg">
+            <img src="./Instagram_files/937286698_18254158042311543_2278653823068842205_n.jpg" alt="Zarząd i ekipa El Baile Dance Academy" loading="lazy" />
+          </button>
+          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/903205414_18252213139311543_6312358358031640747_n.jpg">
+            <img src="./Instagram_files/903205414_18252213139311543_6312358358031640747_n.jpg" alt="El Baile Dance Academy - świętowanie Niepodległej" loading="lazy" />
+          </button>
+          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/863421835_18249983089311543_7571437624163104184_n.jpg">
+            <img src="./Instagram_files/863421835_18249983089311543_7571437624163104184_n.jpg" alt="Plakat Halloween Zumba Party" loading="lazy" />
+          </button>
+          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/914384615_18253090636311543_3979472765387729473_n.jpg">
+            <img src="./Instagram_files/914384615_18253090636311543_3979472765387729473_n.jpg" alt="El Baile Dance Academy - wydarzenie" loading="lazy" />
+          </button>
+          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/831049305_18247355716311543_1432347149036463040_n.jpg">
+            <img src="./Instagram_files/831049305_18247355716311543_1432347149036463040_n.jpg" alt="Noc Bibliotek w Ostrołęce" loading="lazy" />
+          </button>
+          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/807084296_18100360223305232_4392598296466747441_n.jpg">
+            <img src="./Instagram_files/807084296_18100360223305232_4392598296466747441_n.jpg" alt="Pokaz na osiedlu Łazek" loading="lazy" />
+          </button>
         </div>
       </div>
     </section>
@@ -436,6 +469,12 @@
       <a href="https://www.instagram.com/el_baile_dance_academy/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Zamknij podgląd">×</button>
+    <img src="" alt="Podgląd zdjęcia" class="lightbox__img" id="lightboxImg" />
+  </div>
 
   <!-- Floating Quick Contact -->
   <a href="https://www.instagram.com/el_baile_dance_academy/" target="_blank" rel="noopener noreferrer" class="floating-ig" aria-label="Napisz na Instagramie">
