@@ -31,6 +31,40 @@ const observer = new IntersectionObserver(
 
 revealElements.forEach((el) => observer.observe(el));
 
+// Tabs switching
+const tabButtons = document.querySelectorAll(".tab-btn");
+const tabPanels = document.querySelectorAll(".tab-panel");
+
+function activateTab(tabId) {
+  tabButtons.forEach((btn) => {
+    const active = btn.getAttribute("data-tab") === tabId;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  tabPanels.forEach((panel) => {
+    const active = panel.id === tabId;
+    panel.classList.toggle("is-active", active);
+    if (active) {
+      panel.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    }
+  });
+}
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const tabId = btn.getAttribute("data-tab");
+    if (tabId) activateTab(tabId);
+  });
+});
+
+document.querySelectorAll("[data-tab-link]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const tabId = link.getAttribute("data-tab-link");
+    if (tabId) activateTab(tabId);
+  });
+});
+
 // FAQ accordion
 document.querySelectorAll(".faq-question").forEach((btn) => {
   btn.addEventListener("click", () => {

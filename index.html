@@ -29,20 +29,22 @@
         <span></span>
       </button>
 
-      <nav class="navbar__links" id="navLinks">
-        <a href="#o-nas">O klubie</a>
-        <a href="#wydarzenie">ICE ICE ZUMBA</a>
-        <a href="#galeria">Galeria</a>
-        <a href="#wideo">Wideo</a>
-        <a href="#zarzad">Zarząd</a>
-        <a href="#faq">FAQ</a>
-        <a href="#kontakt" class="btn btn--sm btn--primary">Kontakt</a>
+      <nav class="navbar__links" id="navLinks" role="tablist" aria-label="Sekcje strony">
+        <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="tab-wydarzenie">🔥 Wydarzenie & Grafik</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-galeria">📸 Galeria</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-wideo">🎬 Choreografie</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-klub">💃 O klubie & Zarząd</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-kontakt">💬 Kontakt & FAQ</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Tab Content Layout -->
+    <div class="container tabs-content">
+      <!-- TAB 1: Wydarzenie & Grafik -->
+      <div class="tab-panel is-active" id="tab-wydarzenie" role="tabpanel">
+      <!-- Hero Section -->
     <section class="hero" id="hero">
       <div class="container hero__grid">
         <div class="hero__content reveal">
@@ -58,8 +60,8 @@
             Członkiem naszego klubu może zostać każdy — niezależnie od wieku, poziomu czy doświadczenia.
           </p>
           <div class="hero__actions">
-            <a href="#wydarzenie" class="btn btn--primary">Zobacz dzisiejsze wydarzenie</a>
-            <a href="#o-nas" class="btn btn--ghost">Poznaj klub</a>
+            <a href="#tabs" data-tab-link="tab-wydarzenie" class="btn btn--primary">Zobacz wydarzenie i grafik</a>
+            <a href="#tabs" data-tab-link="tab-klub" class="btn btn--ghost">Poznaj klub</a>
           </div>
           <div class="hero__stats">
             <div class="stat">
@@ -87,7 +89,7 @@
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- Featured Event: ICE ICE ZUMBA -->
     <section class="section" id="o-nas">
       <div class="container">
         <div class="section__header reveal">
@@ -164,6 +166,10 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- TAB 2: Galeria & Wideo -->
+    <div class="tab-panel" id="tab-galeria" role="tabpanel">
     <!-- Gallery Section -->
     <section class="section" id="galeria">
       <div class="container">
@@ -196,6 +202,10 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- TAB 3: Choreografie (Wideo) -->
+    <div class="tab-panel" id="tab-wideo" role="tabpanel">
     <!-- Video / Choreography Section -->
     <section class="section section--alt" id="wideo">
       <div class="container">
@@ -221,6 +231,10 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- TAB 3: Zarząd & Grafik -->
+    <div class="tab-panel" id="tab-klub" role="tabpanel">
     <!-- Board / Team Section -->
     <section class="section" id="zarzad">
       <div class="container">
@@ -335,6 +349,10 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- TAB 4: Stowarzyszenie, FAQ & Kontakt -->
+    <div class="tab-panel" id="tab-kontakt" role="tabpanel">
     <!-- Membership Section -->
     <section class="section" id="dolacz">
       <div class="container">
@@ -465,6 +483,7 @@
         </form>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="footer">
