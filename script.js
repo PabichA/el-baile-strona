@@ -1,20 +1,3 @@
-const navToggle = document.getElementById("navToggle");
-const navLinks = document.getElementById("navLinks");
-
-if (navToggle && navLinks) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
 // Scroll reveal
 const revealElements = document.querySelectorAll(".reveal");
 const observer = new IntersectionObserver(
@@ -30,12 +13,13 @@ const observer = new IntersectionObserver(
 );
 
 revealElements.forEach((el) => observer.observe(el));
+document.querySelectorAll(".tab-panel.is-active .reveal").forEach((el) => el.classList.add("is-visible"));
 
 // Tabs switching
 const tabButtons = document.querySelectorAll(".tab-btn");
 const tabPanels = document.querySelectorAll(".tab-panel");
 
-function activateTab(tabId) {
+function activateTab(tabId, { scrollTop = false } = {}) {
   tabButtons.forEach((btn) => {
     const active = btn.getAttribute("data-tab") === tabId;
     btn.classList.toggle("is-active", active);
@@ -49,19 +33,34 @@ function activateTab(tabId) {
       panel.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
     }
   });
+
+  if (scrollTop) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     const tabId = btn.getAttribute("data-tab");
-    if (tabId) activateTab(tabId);
+    if (tabId) activateTab(tabId, { scrollTop: true });
   });
 });
 
 document.querySelectorAll("[data-tab-link]").forEach((link) => {
-  link.addEventListener("click", () => {
+  link.addEventListener("click", (e) => {
     const tabId = link.getAttribute("data-tab-link");
-    if (tabId) activateTab(tabId);
+    if (!tabId) return;
+    const hash = link.getAttribute("href");
+    const target = hash && hash.startsWith("#") && hash.length > 1 ? document.querySelector(hash) : null;
+    e.preventDefault();
+    activateTab(tabId, { scrollTop: false });
+    if (target && hash !== "#hero") {
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   });
 });
 
@@ -103,6 +102,9 @@ if (lightbox && lightboxImg) {
   lightboxClose?.addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
   });
 }
 
