@@ -11,6 +11,30 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Intro Splash Animation (Stage Video + Spotlights) -->
+  <div class="intro-splash" id="introSplash" aria-hidden="true">
+    <video
+      class="intro-video"
+      src="https://assets.mixkit.co/videos/33899/33899-720.mp4"
+      autoplay
+      muted
+      loop
+      playsinline>
+    </video>
+    <div class="intro-overlay"></div>
+    <div class="spotlight spotlight--pink"></div>
+    <div class="spotlight spotlight--cyan"></div>
+
+    <div class="intro-stage">
+      <div class="intro-stage__brand">
+        <span class="gradient-text">EL BAILE</span>
+        <small>DANCE ACADEMY</small>
+      </div>
+    </div>
+
+    <button class="intro-skip" id="introSkip" type="button">Pomiń ›</button>
+  </div>
+
   <!-- Background glow effects -->
   <div class="bg-glow bg-glow--pink" aria-hidden="true"></div>
   <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>

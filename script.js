@@ -1,3 +1,20 @@
+// Intro Splash
+const introSplash = document.getElementById("introSplash");
+const introSkip = document.getElementById("introSkip");
+
+if (introSplash) {
+  const finishIntro = () => {
+    introSplash.classList.add("is-done");
+    setTimeout(() => introSplash.remove(), 700);
+  };
+
+  const timer = setTimeout(finishIntro, 3200);
+  introSkip?.addEventListener("click", () => {
+    clearTimeout(timer);
+    finishIntro();
+  });
+}
+
 // Scroll reveal
 const revealElements = document.querySelectorAll(".reveal");
 const observer = new IntersectionObserver(
