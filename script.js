@@ -131,6 +131,65 @@ if (lightbox && lightboxImg) {
   });
 }
 
+// Visitor Tracker (Google Sheets)
+const TRACKER_URL =
+  "https://script.google.com/macros/s/AKfycbwOjYtByn3vvG-7zoAaxTZkPhBwlrvyLvJI6TdgDgDJJ542OxWajviZILIfUIgz1AZwhQ/exec";
+const EXCLUDED_IPS = [];
+
+(async function trackVisit() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("ignore") === "1") {
+    localStorage.setItem("elbaile_ignore_tracker", "1");
+    return;
+  }
+  if (params.get("ignore") === "0") {
+    localStorage.removeItem("elbaile_ignore_tracker");
+  }
+  if (localStorage.getItem("elbaile_ignore_tracker") === "1") return;
+
+  try {
+    let ip = "unknown";
+    let loc = "unknown";
+
+    try {
+      const geoRes = await fetch("https://ipapi.co/json/");
+      if (geoRes.ok) {
+        const geo = await geoRes.json();
+        ip = geo.ip || ip;
+        loc = [geo.city, geo.country_name].filter(Boolean).join(", ") || loc;
+      }
+    } catch {
+      // Fallback below
+    }
+
+    if (ip === "unknown") {
+      try {
+        const ipRes = await fetch("https://api.ipify.org?format=json");
+        if (ipRes.ok) {
+          const ipData = await ipRes.json();
+          ip = ipData.ip || ip;
+        }
+      } catch {
+        // Ignore IP lookup failure
+      }
+    }
+
+    if (EXCLUDED_IPS.includes(ip)) return;
+
+    await fetch(TRACKER_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({
+        ip,
+        loc,
+        ua: navigator.userAgent,
+      }),
+    });
+  } catch {
+    // Fail silently so tracking never affects page UX
+  }
+})();
+
 // Demo contact form
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
