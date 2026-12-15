@@ -1,69 +1,185 @@
-// Intro Splash
-const introSplash = document.getElementById("introSplash");
-const introSkip = document.getElementById("introSkip");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (introSplash) {
-  const finishIntro = () => {
-    introSplash.classList.add("is-done");
-    setTimeout(() => introSplash.remove(), 700);
-  };
+// Reveal choreography (GPU opacity + transform with tight stagger, clears delay after settle)
+const revealObserver =
+  typeof IntersectionObserver === "function"
+    ? new IntersectionObserver(
+        (entries) => {
+          let batchIndex = 0;
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            revealElement(entry.target, batchIndex);
+            batchIndex += 1;
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+      )
+    : null;
 
-  const timer = setTimeout(finishIntro, 3200);
-  introSkip?.addEventListener("click", () => {
-    clearTimeout(timer);
-    finishIntro();
+function revealElement(el, staggerIndex = 0) {
+  if (el.classList.contains("is-visible")) return;
+
+  if (prefersReducedMotion.matches) {
+    el.style.transitionDelay = "";
+    el.classList.add("is-visible");
+    return;
+  }
+
+  const delay = Math.min(staggerIndex, 5) * 45;
+  el.style.transitionDelay = delay ? `${delay}ms` : "";
+  el.classList.add("is-visible");
+
+  // Clear entrance delay once settled so hover/press remain instantaneous
+  window.setTimeout(() => {
+    el.style.transitionDelay = "";
+  }, delay + 420);
+}
+
+function revealPanelContent(panel) {
+  if (!panel) return;
+  const targets = Array.from(panel.querySelectorAll(".reveal"));
+  if (!targets.length) return;
+
+  if (prefersReducedMotion.matches || !revealObserver) {
+    targets.forEach((el) => revealElement(el, 0));
+    return;
+  }
+
+  const viewportH = window.innerHeight || document.documentElement.clientHeight;
+  let immediateIndex = 0;
+
+  targets.forEach((el) => {
+    revealObserver.unobserve(el);
+    el.classList.remove("is-visible");
+    el.style.transitionDelay = "";
+  });
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < viewportH * 0.96 && rect.bottom > 0) {
+          revealElement(el, immediateIndex);
+          immediateIndex += 1;
+        } else {
+          revealObserver.observe(el);
+        }
+      });
+    });
   });
 }
 
-// Scroll reveal
-const revealElements = document.querySelectorAll(".reveal");
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
+// Hero background video: pause when prefers-reduced-motion is active
+const heroVideo = document.querySelector(".hero__video");
+if (heroVideo) {
+  const syncHeroVideoMotion = (reduced) => {
+    if (reduced) {
+      heroVideo.pause();
+    } else if (heroVideo.paused) {
+      heroVideo.play().catch(() => {});
+    }
+  };
+  syncHeroVideoMotion(prefersReducedMotion.matches);
+  prefersReducedMotion.addEventListener("change", (e) => {
+    syncHeroVideoMotion(e.matches);
+  });
+}
 
-revealElements.forEach((el) => observer.observe(el));
-document.querySelectorAll(".tab-panel.is-active .reveal").forEach((el) => el.classList.add("is-visible"));
+// Tabs switching + URL hash history
+const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+const navbar = document.getElementById("navbar");
 
-// Tabs switching
-const tabButtons = document.querySelectorAll(".tab-btn");
-const tabPanels = document.querySelectorAll(".tab-panel");
+const TAB_TO_HASH = {
+  "tab-o-nas": "#o-nas",
+  "tab-zajecia": "#zajecia",
+  "tab-galeria": "#galeria",
+  "tab-choreografie": "#choreografie",
+  "tab-wydarzenia": "#wydarzenia",
+  "tab-kontakt": "#kontakt",
+};
 
-function activateTab(tabId, { scrollTop = false } = {}) {
+const HASH_TO_TAB = {
+  "#hero": "tab-o-nas",
+  "#o-nas": "tab-o-nas",
+  "#zarzad": "tab-o-nas",
+  "#zajecia": "tab-zajecia",
+  "#grafik": "tab-zajecia",
+  "#oferta": "tab-zajecia",
+  "#dolacz": "tab-zajecia",
+  "#galeria": "tab-galeria",
+  "#choreografie": "tab-choreografie",
+  "#wideo": "tab-choreografie",
+  "#wydarzenia": "tab-wydarzenia",
+  "#wydarzenie": "tab-wydarzenia",
+  "#kontakt": "tab-kontakt",
+  "#faq": "tab-kontakt",
+};
+
+function scrollBehavior() {
+  return prefersReducedMotion.matches ? "auto" : "smooth";
+}
+
+function activateTab(tabId, { scrollTop = false, updateHash = true, animateReveal = true } = {}) {
+  const targetPanel = document.getElementById(tabId);
+  if (!targetPanel) return;
+
   tabButtons.forEach((btn) => {
     const active = btn.getAttribute("data-tab") === tabId;
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-selected", String(active));
+    btn.setAttribute("tabindex", active ? "0" : "-1");
   });
 
   tabPanels.forEach((panel) => {
     const active = panel.id === tabId;
     panel.classList.toggle("is-active", active);
-    if (active) {
-      panel.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
-    }
+    panel.hidden = !active;
   });
 
+  if (animateReveal) {
+    revealPanelContent(targetPanel);
+  }
+
+  if (updateHash && TAB_TO_HASH[tabId] && window.location.hash !== TAB_TO_HASH[tabId]) {
+    history.pushState(null, "", window.location.pathname + window.location.search + TAB_TO_HASH[tabId]);
+  }
+
   if (scrollTop) {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   }
 }
 
-tabButtons.forEach((btn) => {
+tabButtons.forEach((btn, index) => {
   btn.addEventListener("click", () => {
     const tabId = btn.getAttribute("data-tab");
     if (tabId) activateTab(tabId, { scrollTop: true });
   });
+
+  btn.addEventListener("keydown", (e) => {
+    let nextIndex = null;
+    if (e.key === "ArrowRight") nextIndex = (index + 1) % tabButtons.length;
+    else if (e.key === "ArrowLeft") nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+    else if (e.key === "Home") nextIndex = 0;
+    else if (e.key === "End") nextIndex = tabButtons.length - 1;
+
+    if (nextIndex === null) return;
+    e.preventDefault();
+    const targetBtn = tabButtons[nextIndex];
+    const tabId = targetBtn.getAttribute("data-tab");
+    targetBtn.focus();
+    if (tabId) activateTab(tabId, { scrollTop: true });
+  });
 });
 
-const navbar = document.getElementById("navbar");
+function scrollToTarget(target) {
+  requestAnimationFrame(() => {
+    const navOffset = (navbar?.offsetHeight || 76) + 16;
+    const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset);
+    window.scrollTo({ top: targetTop, behavior: scrollBehavior() });
+  });
+}
 
 document.querySelectorAll("[data-tab-link]").forEach((link) => {
   link.addEventListener("click", (e) => {
@@ -75,59 +191,94 @@ document.querySelectorAll("[data-tab-link]").forEach((link) => {
     const isFirstSection = !target || hash === "#hero" || activePanel?.querySelector("section") === target;
 
     e.preventDefault();
-    activateTab(tabId, { scrollTop: isFirstSection });
+    activateTab(tabId, { scrollTop: isFirstSection, updateHash: false });
+    if (hash && window.location.hash !== hash) {
+      history.pushState(null, "", window.location.pathname + window.location.search + hash);
+    }
 
     if (!isFirstSection && target) {
-      requestAnimationFrame(() => {
-        const navOffset = (navbar?.offsetHeight || 76) + 16;
-        const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset);
-        window.scrollTo({ top: targetTop, behavior: "smooth" });
-      });
+      scrollToTarget(target);
     }
   });
 });
+
+function syncTabFromHash(isInitial = false) {
+  const hash = window.location.hash;
+
+  if (!hash) {
+    activateTab("tab-o-nas", {
+      scrollTop: false,
+      updateHash: false,
+      animateReveal: true,
+    });
+    return;
+  }
+
+  const tabId = HASH_TO_TAB[hash];
+  if (!tabId) {
+    if (isInitial) {
+      revealPanelContent(document.querySelector(".tab-panel.is-active"));
+    }
+    return;
+  }
+
+  activateTab(tabId, {
+    scrollTop: false,
+    updateHash: false,
+    animateReveal: true,
+  });
+
+  const target = document.querySelector(hash);
+  if (target && hash !== "#hero") {
+    scrollToTarget(target);
+  }
+}
+
+window.addEventListener("hashchange", () => syncTabFromHash(false));
+window.addEventListener("popstate", () => syncTabFromHash(false));
+syncTabFromHash(true);
 
 // FAQ accordion
 document.querySelectorAll(".faq-question").forEach((btn) => {
   btn.addEventListener("click", () => {
     const item = btn.closest(".faq-item");
-    const answer = item?.querySelector(".faq-answer");
-    if (!item || !answer) return;
-
+    if (!item) return;
     const isOpen = item.classList.toggle("is-open");
     btn.setAttribute("aria-expanded", String(isOpen));
-    answer.style.maxHeight = isOpen ? `${answer.scrollHeight}px` : "0px";
   });
 });
 
-// Lightbox
+// Lightbox (<dialog>)
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
 const lightboxClose = document.getElementById("lightboxClose");
+let lastLightboxTrigger = null;
 
-if (lightbox && lightboxImg) {
+if (lightbox && lightboxImg && typeof lightbox.showModal === "function") {
   document.querySelectorAll(".gallery-item").forEach((btn) => {
     btn.addEventListener("click", () => {
       const src = btn.getAttribute("data-src");
       if (!src) return;
+      const img = btn.querySelector("img");
+      lastLightboxTrigger = btn;
       lightboxImg.src = src;
-      lightbox.classList.add("is-open");
-      lightbox.setAttribute("aria-hidden", "false");
+      lightboxImg.alt = img?.alt || "Podgląd zdjęcia";
+      lightbox.showModal();
     });
   });
 
   const closeLightbox = () => {
-    lightbox.classList.remove("is-open");
-    lightbox.setAttribute("aria-hidden", "true");
-    lightboxImg.src = "";
+    if (lightbox.open) lightbox.close();
   };
 
   lightboxClose?.addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+  lightbox.addEventListener("close", () => {
+    lightboxImg.src = "";
+    lastLightboxTrigger?.focus();
+    lastLightboxTrigger = null;
   });
 }
 

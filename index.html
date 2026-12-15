@@ -3,38 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>El Baile Dance Academy — Klub Sportowo-Taneczny | Ostrołęka</title>
-  <meta name="description" content="El Baile Dance Academy — klub sportowo-taneczny w Ostrołęce. Rozwijamy pasję do tańca w Ostrołęce i okolicach. Zumba Fitness, maratony taneczne, warsztaty." />
+  <title>El Baile Dance Academy | Klub Sportowo-Taneczny w Ostrołęce</title>
+  <meta name="description" content="El Baile Dance Academy, klub sportowo-taneczny w Ostrołęce. Rozwijamy pasję do tańca w Ostrołęce i okolicach. Zumba Fitness, maratony taneczne, warsztaty." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      document.documentElement.classList.add("reveal-ready");
+    })();
+  </script>
 </head>
 <body>
-  <!-- Intro Splash Animation (Stage Video + Spotlights) -->
-  <div class="intro-splash" id="introSplash" aria-hidden="true">
-    <video
-      class="intro-video"
-      src="https://assets.mixkit.co/videos/33899/33899-720.mp4"
-      autoplay
-      muted
-      loop
-      playsinline>
-    </video>
-    <div class="intro-overlay"></div>
-    <div class="spotlight spotlight--pink"></div>
-    <div class="spotlight spotlight--cyan"></div>
-
-    <div class="intro-stage">
-      <div class="intro-stage__brand">
-        <span class="gradient-text">EL BAILE</span>
-        <small>DANCE ACADEMY</small>
-      </div>
-    </div>
-
-    <button class="intro-skip" id="introSkip" type="button">Pomiń ›</button>
-  </div>
-
   <!-- Background glow effects -->
   <div class="bg-glow bg-glow--pink" aria-hidden="true"></div>
   <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
@@ -43,482 +24,522 @@
   <header class="navbar" id="navbar">
     <div class="container navbar__inner">
       <a href="#hero" data-tab-link="tab-o-nas" class="navbar__brand">
-        <img src="./Instagram_files/657808619_18073155983305232_7889245041281240830_n.jpg" alt="El Baile Dance Academy Logo" class="navbar__logo" />
+        <img
+          src="./Instagram_files/657808619_18073155983305232_7889245041281240830_n.jpg"
+          alt="Logo El Baile Dance Academy"
+          width="42"
+          height="42"
+          class="navbar__logo" />
         <span class="navbar__title">El Baile <span class="accent-text">Dance Academy</span></span>
       </a>
 
       <nav class="navbar__links" id="navLinks" role="tablist" aria-label="Sekcje strony">
-        <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="tab-o-nas">O nas</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-zajecia">Zajęcia</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-galeria">Galeria</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-choreografie">Choreografie</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-wydarzenia">Wydarzenia</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-kontakt">Kontakt &amp; FAQ</button>
+        <button class="tab-btn is-active" id="btn-tab-o-nas" type="button" role="tab" aria-selected="true" aria-controls="tab-o-nas" tabindex="0" data-tab="tab-o-nas">O nas</button>
+        <button class="tab-btn" id="btn-tab-zajecia" type="button" role="tab" aria-selected="false" aria-controls="tab-zajecia" tabindex="-1" data-tab="tab-zajecia">Zajęcia</button>
+        <button class="tab-btn" id="btn-tab-galeria" type="button" role="tab" aria-selected="false" aria-controls="tab-galeria" tabindex="-1" data-tab="tab-galeria">Galeria</button>
+        <button class="tab-btn" id="btn-tab-choreografie" type="button" role="tab" aria-selected="false" aria-controls="tab-choreografie" tabindex="-1" data-tab="tab-choreografie">Choreografie</button>
+        <button class="tab-btn" id="btn-tab-wydarzenia" type="button" role="tab" aria-selected="false" aria-controls="tab-wydarzenia" tabindex="-1" data-tab="tab-wydarzenia">Wydarzenia</button>
+        <button class="tab-btn" id="btn-tab-kontakt" type="button" role="tab" aria-selected="false" aria-controls="tab-kontakt" tabindex="-1" data-tab="tab-kontakt">Kontakt &amp; FAQ</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Tab Content Layout -->
     <div class="container tabs-content">
-      <!-- TAB 1: O nas (Strona główna) -->
-      <div class="tab-panel is-active" id="tab-o-nas" role="tabpanel">
-      <!-- Hero Section -->
-    <section class="hero" id="hero">
-      <div class="container hero__grid">
-        <div class="hero__content reveal">
-          <div class="badge badge--live">
-            <span class="badge__dot"></span>
-            Dziś 12.12.2026 • ICE ICE ZUMBA w Ostrołęce
+      <!-- TAB 1: O nas -->
+      <div class="tab-panel is-active" id="tab-o-nas" role="tabpanel" aria-labelledby="btn-tab-o-nas">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+          <div class="hero__bg" aria-hidden="true">
+            <video
+              class="hero__video"
+              src="https://assets.mixkit.co/videos/33899/33899-720.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              aria-hidden="true">
+            </video>
+            <div class="hero__scrim"></div>
           </div>
-          <h1 class="hero__title">
-            Rozwijamy pasję do <span class="gradient-text">tańca</span> w Ostrołęce i okolicach
-          </h1>
-          <p class="hero__subtitle">
-            Jesteśmy klubem sportowo-tanecznym, który łączy energię ruchu, emocje i lokalną społeczność.
-            Członkiem naszego klubu może zostać każdy — niezależnie od wieku, poziomu czy doświadczenia.
-          </p>
-          <div class="hero__actions">
-            <a href="#grafik" data-tab-link="tab-zajecia" class="btn btn--primary">Zobacz grafik zajęć</a>
-          </div>
-          <div class="hero__stats">
-            <div class="stat">
-              <span class="stat__value">Ostrołęka</span>
-              <span class="stat__label">i okolice</span>
+          <div class="container hero__grid">
+            <div class="hero__content">
+              <div class="badge badge--live">
+                <span class="badge__dot" aria-hidden="true"></span>
+                <span>Dziś 12.12.2026 • ICE ICE ZUMBA w Ostrołęce</span>
+              </div>
+              <h1 class="hero__title">
+                Rozwijamy pasję do <span class="gradient-text">tańca</span> w Ostrołęce i okolicach
+              </h1>
+              <p class="hero__subtitle">
+                Jesteśmy klubem sportowo-tanecznym, który łączy energię ruchu, emocje i lokalną społeczność.
+                Członkiem naszego klubu może zostać każdy — niezależnie od wieku, poziomu czy doświadczenia.
+              </p>
+              <div class="hero__actions">
+                <a href="#grafik" data-tab-link="tab-zajecia" class="btn btn--primary">Zobacz grafik zajęć</a>
+              </div>
+              <div class="hero__stats">
+                <div class="stat">
+                  <span class="stat__value">Ostrołęka</span>
+                  <span class="stat__label">i okolice</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__value">7 osób</span>
+                  <span class="stat__label">w zarządzie klubu</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__value">Pon, Śr, Pt</span>
+                  <span class="stat__label">treningi o 20:00</span>
+                </div>
+              </div>
             </div>
-            <div class="stat">
-              <span class="stat__value">7 osób</span>
-              <span class="stat__label">w zarządzie klubu</span>
-            </div>
-            <div class="stat">
-              <span class="stat__value">100%</span>
-              <span class="stat__label">pasji i energii</span>
-            </div>
-          </div>
-        </div>
 
-        <div class="hero__visual reveal">
-          <div class="hero__card">
-            <div class="hero__card-ring"></div>
-            <img src="./Instagram_files/657808619_18073155983305232_7889245041281240830_n.jpg" alt="El Baile Dance Academy" class="hero__logo-img" />
-            <div class="hero__card-tag">Klub Sportowo-Taneczny</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section section--alt" id="o-nas">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">O nas</span>
-          <h2 class="section__title">Więcej niż ruch — <span class="gradient-text">wspólnota i energia</span></h2>
-          <p class="section__desc">
-            El Baile Dance Academy to stowarzyszenie i klub sportowy wpisany do ewidencji klubów sportowych w Ostrołęce.
-            Powstaliśmy z marzenia o miejscu, które wspiera inicjatywy sportowo-taneczne i integruje ludzi z podobną energią.
-          </p>
-        </div>
-
-        <div class="cards-grid cards-grid--3">
-          <article class="feature-card reveal">
-            <div class="feature-card__icon">💃</div>
-            <h3>Otwartość dla każdego</h3>
-            <p>Niezależnie od wieku, poziomu zaawansowania czy doświadczenia — liczy się chęć, pasja i pozytywna energia.</p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-card__icon">🔥</div>
-            <h3>Wydarzenia i maratony</h3>
-            <p>Organizujemy lokalne maratony zumby, warsztaty taneczne i inicjatywy sportowe dla mieszkańców regionu.</p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-card__icon">🤝</div>
-            <h3>Lokalna społeczność</h3>
-            <p>Współtworzymy taneczną scenę w Ostrołęce, łącząc instruktorów, pasjonatów i partnerów.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Board / Team Section -->
-    <section class="section" id="zarzad">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">Ekipa</span>
-          <h2 class="section__title">Zarząd <span class="gradient-text">El Baile Dance Academy</span></h2>
-          <p class="section__desc">
-            Za powstaniem i działaniem klubu stoi 7-osobowy zarząd oraz instruktorzy, którzy codziennie napędzają tę taneczną machinę.
-          </p>
-        </div>
-
-        <div class="team-grid">
-          <a href="https://www.instagram.com/joanna__karkosa_zin/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
-            <div class="team-card__avatar">JK</div>
-            <h3 class="team-card__name">Joanna Karkosa</h3>
-            <span class="team-card__handle">@joanna__karkosa_zin</span>
-            <span class="team-card__role">Zarząd • Instruktor ZIN</span>
-          </a>
-
-          <a href="https://www.instagram.com/m.barcewi_zin/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
-            <div class="team-card__avatar">MB</div>
-            <h3 class="team-card__name">Marlena Barcewicz</h3>
-            <span class="team-card__handle">@m.barcewi_zin</span>
-            <span class="team-card__role">Zarząd • Instruktor ZIN</span>
-          </a>
-
-          <a href="https://www.instagram.com/netus90/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
-            <div class="team-card__avatar">NK</div>
-            <h3 class="team-card__name">Natalia Kurowicka</h3>
-            <span class="team-card__handle">@netus90</span>
-            <span class="team-card__role">Zarząd • Instruktor</span>
-          </a>
-
-          <a href="https://www.instagram.com/neatly_22/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
-            <div class="team-card__avatar">N</div>
-            <h3 class="team-card__name">@neatly_22</h3>
-            <span class="team-card__handle">Instagram</span>
-            <span class="team-card__role">Zarząd klubu</span>
-          </a>
-
-          <a href="https://www.instagram.com/monika83z/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
-            <div class="team-card__avatar">M</div>
-            <h3 class="team-card__name">@monika83z</h3>
-            <span class="team-card__handle">Instagram</span>
-            <span class="team-card__role">Zarząd klubu</span>
-          </a>
-
-          <a href="https://www.instagram.com/maciej_kooo/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
-            <div class="team-card__avatar">MK</div>
-            <h3 class="team-card__name">@maciej_kooo</h3>
-            <span class="team-card__handle">Instagram</span>
-            <span class="team-card__role">Zarząd klubu</span>
-          </a>
-
-          <a href="https://www.instagram.com/karkosalukasz/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
-            <div class="team-card__avatar">ŁK</div>
-            <h3 class="team-card__name">Łukasz Karkosa</h3>
-            <span class="team-card__handle">@karkosalukasz</span>
-            <span class="team-card__role">Zarząd klubu</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    </div>
-
-    <!-- TAB 2: Zajęcia -->
-    <div class="tab-panel" id="tab-zajecia" role="tabpanel">
-    <!-- Schedule Section -->
-    <section class="section" id="grafik">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">Grafik zajęć</span>
-          <h2 class="section__title">Regularne <span class="gradient-text">treningi</span></h2>
-          <p class="section__desc">Spotykamy się trzy razy w tygodniu o stałej porze — wpadnij na salę i poczuj energię Zumba Fitness.</p>
-        </div>
-
-        <div class="schedule-box reveal">
-          <div class="schedule-box__header">
-            <h3>West Site <span class="gradient-text">Fitness Club Ostrołęka</span></h3>
-          </div>
-          <div class="schedule-grid">
-            <div class="schedule-day">
-              <span class="schedule-day__name">Poniedziałek</span>
-              <span class="schedule-day__time">20:00</span>
-            </div>
-            <div class="schedule-day">
-              <span class="schedule-day__name">Środa</span>
-              <span class="schedule-day__time">20:00</span>
-            </div>
-            <div class="schedule-day">
-              <span class="schedule-day__name">Piątek</span>
-              <span class="schedule-day__time">20:00</span>
+            <div class="hero__visual">
+              <div class="hero__card">
+                <img
+                  src="./Instagram_files/657808619_18073155983305232_7889245041281240830_n.jpg"
+                  alt="Emblemat El Baile Dance Academy"
+                  width="190"
+                  height="190"
+                  class="hero__logo-img" />
+                <p class="hero__card-tag">Klub Sportowo-Taneczny</p>
+                <p class="hero__card-city">Ostrołęka</p>
+              </div>
             </div>
           </div>
-          <p class="schedule-box__place">📍 <strong>West Site Fitness Club Ostrołęka</strong></p>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- Offer Section -->
-    <section class="section section--alt" id="oferta">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">Aktywność</span>
-          <h2 class="section__title">Co robimy w <span class="gradient-text">El Baile</span></h2>
-        </div>
+        <!-- About Section -->
+        <section class="section section--alt" id="o-nas">
+          <div class="container">
+            <div class="section__header reveal">
+              <span class="section__eyebrow">O nas</span>
+              <h2 class="section__title">Więcej niż ruch — <span class="gradient-text">wspólnota i energia</span></h2>
+              <p class="section__desc">
+                El Baile Dance Academy to stowarzyszenie i klub sportowy wpisany do ewidencji klubów sportowych w Ostrołęce.
+                Powstaliśmy z marzenia o miejscu, które wspiera inicjatywy sportowo-taneczne i integruje ludzi z podobną energią.
+              </p>
+            </div>
 
-        <div class="cards-grid cards-grid--3">
-          <article class="offer-card reveal">
-            <span class="offer-card__tag">Energia</span>
-            <h3>Zumba Fitness</h3>
-            <p>Dynamiczne zajęcia łączące taniec i trening cardio w rytmach latino i muzyki klubowej.</p>
-          </article>
-          <article class="offer-card reveal">
-            <span class="offer-card__tag">Wydarzenia</span>
-            <h3>Maratony Taneczne</h3>
-            <p>Duże imprezy tematyczne w Ostrołęce z udziałem instruktorów z całego regionu.</p>
-          </article>
-          <article class="offer-card reveal">
-            <span class="offer-card__tag">Rozwój</span>
-            <h3>Warsztaty i Społeczność</h3>
-            <p>Spotkania, warsztaty taneczne i wspólne inicjatywy sportowo-rekreacyjne dla każdego.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+            <div class="cards-grid cards-grid--3">
+              <article class="feature-card reveal">
+                <div class="feature-card__icon" aria-hidden="true">💃</div>
+                <h3>Otwartość dla każdego</h3>
+                <p>Niezależnie od wieku, poziomu zaawansowania czy doświadczenia — liczy się chęć, pasja i pozytywna energia.</p>
+              </article>
+              <article class="feature-card reveal">
+                <div class="feature-card__icon" aria-hidden="true">🔥</div>
+                <h3>Wydarzenia i maratony</h3>
+                <p>Organizujemy lokalne maratony zumby, warsztaty taneczne i inicjatywy sportowe dla mieszkańców regionu.</p>
+              </article>
+              <article class="feature-card reveal">
+                <div class="feature-card__icon" aria-hidden="true">🤝</div>
+                <h3>Lokalna społeczność</h3>
+                <p>Współtworzymy taneczną scenę w Ostrołęce, łącząc instruktorów, pasjonatów i partnerów.</p>
+              </article>
+            </div>
+          </div>
+        </section>
 
-    <!-- Membership Section -->
-    <section class="section" id="dolacz">
-      <div class="container">
-        <div class="membership-box reveal">
-          <div class="membership-box__content">
-            <span class="section__eyebrow">Członkostwo</span>
-            <h2 class="section__title">Dołącz do naszego <span class="gradient-text">stowarzyszenia</span></h2>
-            <p class="membership-box__desc">
-              Członkiem El Baile Dance Academy może zostać każdy — niezależnie od wieku, poziomu zaawansowania
-              czy doświadczenia. Liczy się chęć, pasja i pozytywna energia!
-            </p>
-            <ul class="membership-list">
-              <li>✅ Zniżki dla członków na wydarzenia klubowe (m.in. maratony takie jak ICE ICE ZUMBA)</li>
-              <li>✅ Pierwszeństwo informacji o nowych terminach i warsztatach w Ostrołęce</li>
-              <li>✅ Wsparcie lokalnej społeczności taneczno-sportowej</li>
-            </ul>
-            <div class="membership-box__actions">
-              <a href="https://www.instagram.com/el_baile_dance_academy/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-                Napisz na Instagramie (@el_baile_dance_academy) ↗
+        <!-- Board / Team Section -->
+        <section class="section" id="zarzad">
+          <div class="container">
+            <div class="section__header reveal">
+              <span class="section__eyebrow">Ekipa</span>
+              <h2 class="section__title">Zarząd <span class="gradient-text">El Baile Dance Academy</span></h2>
+              <p class="section__desc">
+                Za powstaniem i działaniem klubu stoi 7-osobowy zarząd oraz instruktorzy, którzy codziennie napędzają tę taneczną machinę.
+              </p>
+            </div>
+
+            <div class="team-grid">
+              <a href="https://www.instagram.com/joanna__karkosa_zin/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
+                <div class="team-card__avatar" aria-hidden="true">JK</div>
+                <h3 class="team-card__name">Joanna Karkosa</h3>
+                <span class="team-card__handle">@joanna__karkosa_zin</span>
+                <span class="team-card__role">Zarząd • Instruktor ZIN</span>
+              </a>
+
+              <a href="https://www.instagram.com/m.barcewi_zin/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
+                <div class="team-card__avatar" aria-hidden="true">MB</div>
+                <h3 class="team-card__name">Marlena Barcewicz</h3>
+                <span class="team-card__handle">@m.barcewi_zin</span>
+                <span class="team-card__role">Zarząd • Instruktor ZIN</span>
+              </a>
+
+              <a href="https://www.instagram.com/netus90/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
+                <div class="team-card__avatar" aria-hidden="true">NK</div>
+                <h3 class="team-card__name">Natalia Kurowicka</h3>
+                <span class="team-card__handle">@netus90</span>
+                <span class="team-card__role">Zarząd • Instruktor</span>
+              </a>
+
+              <a href="https://www.instagram.com/neatly_22/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
+                <div class="team-card__avatar" aria-hidden="true">N</div>
+                <h3 class="team-card__name">@neatly_22</h3>
+                <span class="team-card__handle">Instagram</span>
+                <span class="team-card__role">Zarząd klubu</span>
+              </a>
+
+              <a href="https://www.instagram.com/monika83z/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
+                <div class="team-card__avatar" aria-hidden="true">M</div>
+                <h3 class="team-card__name">@monika83z</h3>
+                <span class="team-card__handle">Instagram</span>
+                <span class="team-card__role">Zarząd klubu</span>
+              </a>
+
+              <a href="https://www.instagram.com/maciej_kooo/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
+                <div class="team-card__avatar" aria-hidden="true">MK</div>
+                <h3 class="team-card__name">@maciej_kooo</h3>
+                <span class="team-card__handle">Instagram</span>
+                <span class="team-card__role">Zarząd klubu</span>
+              </a>
+
+              <a href="https://www.instagram.com/karkosalukasz/" target="_blank" rel="noopener noreferrer" class="team-card reveal">
+                <div class="team-card__avatar" aria-hidden="true">ŁK</div>
+                <h3 class="team-card__name">Łukasz Karkosa</h3>
+                <span class="team-card__handle">@karkosalukasz</span>
+                <span class="team-card__role">Zarząd klubu</span>
               </a>
             </div>
           </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    </div>
-
-    <!-- TAB 3: Galeria -->
-    <div class="tab-panel" id="tab-galeria" role="tabpanel">
-    <!-- Gallery Section -->
-    <section class="section" id="galeria">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">Atmosfera</span>
-          <h2 class="section__title">Galeria <span class="gradient-text">wydarzeń i ekipy</span></h2>
-          <p class="section__desc">Zdjęcia grupowe, plakaty i ujęcia z naszych wydarzeń. Kliknij, aby powiększyć.</p>
-        </div>
-
-        <div class="gallery-grid">
-          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/771909197_18241077808311543_4392859139981518798_n.jpg">
-            <img src="./Instagram_files/771909197_18241077808311543_4392859139981518798_n.jpg" alt="El Baile Dance Academy - wydarzenie" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/903205414_18252213139311543_6312358358031640747_n.jpg">
-            <img src="./Instagram_files/903205414_18252213139311543_6312358358031640747_n.jpg" alt="El Baile Dance Academy - świętowanie Niepodległej" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/863421835_18249983089311543_7571437624163104184_n.jpg">
-            <img src="./Instagram_files/863421835_18249983089311543_7571437624163104184_n.jpg" alt="Plakat Halloween Zumba Party" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/794484733_18244192675311543_4228688217950702220_n.jpg">
-            <img src="./Instagram_files/794484733_18244192675311543_4228688217950702220_n.jpg" alt="El Baile Dance Academy - wydarzenie" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/831049305_18247355716311543_1432347149036463040_n.jpg">
-            <img src="./Instagram_files/831049305_18247355716311543_1432347149036463040_n.jpg" alt="Noc Bibliotek w Ostrołęce" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" type="button" data-src="./Instagram_files/807084296_18100360223305232_4392598296466747441_n.jpg">
-            <img src="./Instagram_files/807084296_18100360223305232_4392598296466747441_n.jpg" alt="Pokaz na osiedlu Łazek" loading="lazy" />
-          </button>
-        </div>
-      </div>
-    </section>
-
-    </div>
-
-    <!-- TAB 4: Choreografie -->
-    <div class="tab-panel" id="tab-choreografie" role="tabpanel">
-    <!-- Video / Choreography Section -->
-    <section class="section section--alt" id="wideo">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">Wideo</span>
-          <h2 class="section__title">Nasze <span class="gradient-text">choreografie</span></h2>
-          <p class="section__desc">Zobacz energię na żywo — przykładowa choreografia z naszego zespołu.</p>
-        </div>
-
-        <div class="video-wrapper reveal">
-          <iframe
-            src="https://www.youtube.com/embed/K5vty1H1qFU"
-            title="El Baile Dance Academy - Choreografia"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <p class="video-fallback">
-          <a href="https://youtu.be/K5vty1H1qFU" target="_blank" rel="noopener noreferrer">Obejrzyj bezpośrednio na YouTube ↗</a>
-        </p>
-      </div>
-    </section>
-
-    </div>
-
-    <!-- TAB 5: Wydarzenia -->
-    <div class="tab-panel" id="tab-wydarzenia" role="tabpanel">
-    <!-- Featured Event: ICE ICE ZUMBA -->
-    <section class="section" id="wydarzenie">
-      <div class="container">
-        <div class="event-banner reveal">
-          <div class="event-banner__content">
-            <div class="badge badge--ice">❄️ Wydarzenie dzisiaj • 12.12.2026</div>
-            <h2 class="event-banner__title">ICE ICE ZUMBA</h2>
-            <p class="event-banner__desc">
-              Zimowy maraton taneczno-sportowy w Ostrołęce! Trzy godziny czystej energii, gorących rytmów
-              i wspólnej zabawy z instruktorami ZIN.
-            </p>
-
-            <div class="event-meta">
-              <div class="event-meta__item">
-                <span class="event-meta__label">Data</span>
-                <span class="event-meta__value">12 grudnia 2026</span>
-              </div>
-              <div class="event-meta__item">
-                <span class="event-meta__label">Godziny</span>
-                <span class="event-meta__value">18:00 – 21:00</span>
-              </div>
-              <div class="event-meta__item">
-                <span class="event-meta__label">Miejsce</span>
-                <span class="event-meta__value">Hala Sportowa, ul. Partyzantów 3, Ostrołęka</span>
-              </div>
+      <!-- TAB 2: Zajęcia -->
+      <div class="tab-panel" id="tab-zajecia" role="tabpanel" aria-labelledby="btn-tab-zajecia" hidden>
+        <!-- Schedule Section -->
+        <section class="section" id="grafik">
+          <div class="container">
+            <div class="section__header reveal">
+              <span class="section__eyebrow">Grafik zajęć</span>
+              <h2 class="section__title">Regularne <span class="gradient-text">treningi</span></h2>
+              <p class="section__desc">Spotykamy się trzy razy w tygodniu o stałej porze — wpadnij na salę i poczuj energię Zumba Fitness.</p>
             </div>
 
-            <div class="event-lineup">
-              <span class="event-lineup__label">Prowadzący i goście:</span>
-              <div class="event-lineup__chips">
-                <span class="chip">Krzysztof Nowak</span>
-                <span class="chip">Joanna Karkosa</span>
-                <span class="chip">Natalia Kurowicka</span>
-                <span class="chip">Marlena Barcewicz</span>
+            <div class="schedule-box reveal">
+              <div class="schedule-box__header">
+                <h3>West Site <span class="gradient-text">Fitness Club Ostrołęka</span></h3>
               </div>
-            </div>
-
-            <p class="event-banner__note">
-              🎟️ Dla członków stowarzyszenia El Baile Dance Academy przewidziane są specjalne zniżki na wydarzenia klubowe.
-            </p>
-            <div class="event-banner__actions">
-              <a href="#dolacz" data-tab-link="tab-zajecia" class="btn btn--primary">Dołącz i skorzystaj ze zniżek</a>
-              <a href="#kontakt" data-tab-link="tab-kontakt" class="btn btn--ghost">Zapytaj o wydarzenie</a>
+              <div class="schedule-grid">
+                <div class="schedule-day">
+                  <span class="schedule-day__name">Poniedziałek</span>
+                  <span class="schedule-day__time">20:00</span>
+                </div>
+                <div class="schedule-day">
+                  <span class="schedule-day__name">Środa</span>
+                  <span class="schedule-day__time">20:00</span>
+                </div>
+                <div class="schedule-day">
+                  <span class="schedule-day__name">Piątek</span>
+                  <span class="schedule-day__time">20:00</span>
+                </div>
+              </div>
+              <p class="schedule-box__place">
+                <span aria-hidden="true">📍</span>
+                <span><strong>West Site Fitness Club Ostrołęka</strong></span>
+              </p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    </div>
-
-    <!-- TAB 6: Kontakt & FAQ -->
-    <div class="tab-panel" id="tab-kontakt" role="tabpanel">
-    <!-- Contact Section -->
-    <section class="section" id="kontakt">
-      <div class="container contact-grid">
-        <div class="contact-info reveal">
-          <span class="section__eyebrow">Kontakt</span>
-          <h2 class="section__title">Dołącz do <span class="gradient-text">El Baile</span></h2>
-          <p class="contact-info__desc">
-            Chcesz zostać członkiem klubu, zapytać o zajęcia lub współpracę przy wydarzeniach?
-            Napisz do nas lub odezwij się bezpośrednio na Instagramie.
-          </p>
-
-          <div class="contact-details">
-            <div class="contact-detail">
-              <span class="contact-detail__label">Adres rejestrowy</span>
-              <span class="contact-detail__value">ul. mjr. A. Denisiewicza 4 lok. 20, 07-410 Ostrołęka</span>
+        <!-- Offer Section -->
+        <section class="section section--alt" id="oferta">
+          <div class="container">
+            <div class="section__header reveal">
+              <span class="section__eyebrow">Aktywność</span>
+              <h2 class="section__title">Co robimy w <span class="gradient-text">El Baile</span></h2>
             </div>
-            <div class="contact-detail">
-              <span class="contact-detail__label">Instagram</span>
-              <a href="https://www.instagram.com/el_baile_dance_academy/" target="_blank" rel="noopener noreferrer" class="contact-detail__link">
-                @el_baile_dance_academy ↗
+
+            <div class="cards-grid cards-grid--3">
+              <article class="offer-card reveal">
+                <span class="offer-card__tag">Energia</span>
+                <h3>Zumba Fitness</h3>
+                <p>Dynamiczne zajęcia łączące taniec i trening cardio w rytmach latino i muzyki klubowej.</p>
+              </article>
+              <article class="offer-card reveal">
+                <span class="offer-card__tag">Wydarzenia</span>
+                <h3>Maratony Taneczne</h3>
+                <p>Duże imprezy tematyczne w Ostrołęce z udziałem instruktorów z całego regionu.</p>
+              </article>
+              <article class="offer-card reveal">
+                <span class="offer-card__tag">Rozwój</span>
+                <h3>Warsztaty i Społeczność</h3>
+                <p>Spotkania, warsztaty taneczne i wspólne inicjatywy sportowo-rekreacyjne dla każdego.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Membership Section -->
+        <section class="section" id="dolacz">
+          <div class="container">
+            <div class="membership-box reveal">
+              <div class="membership-box__content">
+                <span class="section__eyebrow">Członkostwo</span>
+                <h2 class="section__title">Dołącz do naszego <span class="gradient-text">stowarzyszenia</span></h2>
+                <p class="membership-box__desc">
+                  Członkiem El Baile Dance Academy może zostać każdy — niezależnie od wieku, poziomu zaawansowania
+                  czy doświadczenia. Liczy się chęć, pasja i pozytywna energia!
+                </p>
+                <ul class="membership-list">
+                  <li>
+                    <span class="list-emoji" aria-hidden="true">✅</span>
+                    <span>Zniżki dla członków na wydarzenia klubowe (m.in. maratony takie jak ICE ICE ZUMBA)</span>
+                  </li>
+                  <li>
+                    <span class="list-emoji" aria-hidden="true">✅</span>
+                    <span>Pierwszeństwo informacji o nowych terminach i warsztatach w Ostrołęce</span>
+                  </li>
+                  <li>
+                    <span class="list-emoji" aria-hidden="true">✅</span>
+                    <span>Wsparcie lokalnej społeczności taneczno-sportowej</span>
+                  </li>
+                </ul>
+                <div class="membership-box__actions">
+                  <a href="https://www.instagram.com/el_baile_dance_academy/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                    <span>Napisz na Instagramie (@el_baile_dance_academy) ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: Galeria -->
+      <div class="tab-panel" id="tab-galeria" role="tabpanel" aria-labelledby="btn-tab-galeria" hidden>
+        <section class="section" id="galeria">
+          <div class="container">
+            <div class="section__header reveal">
+              <span class="section__eyebrow">Atmosfera</span>
+              <h2 class="section__title">Galeria <span class="gradient-text">wydarzeń i ekipy</span></h2>
+              <p class="section__desc">Zdjęcia grupowe, plakaty i ujęcia z naszych wydarzeń. Kliknij zdjęcie, aby powiększyć.</p>
+            </div>
+
+            <div class="gallery-grid">
+              <button class="gallery-item reveal" type="button" data-src="./Instagram_files/771909197_18241077808311543_4392859139981518798_n.jpg" aria-label="Powiększ zdjęcie: El Baile Dance Academy - wydarzenie">
+                <img src="./Instagram_files/771909197_18241077808311543_4392859139981518798_n.jpg" alt="El Baile Dance Academy - wydarzenie" width="400" height="500" loading="lazy" decoding="async" />
+              </button>
+              <button class="gallery-item reveal" type="button" data-src="./Instagram_files/903205414_18252213139311543_6312358358031640747_n.jpg" aria-label="Powiększ zdjęcie: El Baile Dance Academy - świętowanie Niepodległej">
+                <img src="./Instagram_files/903205414_18252213139311543_6312358358031640747_n.jpg" alt="El Baile Dance Academy - świętowanie Niepodległej" width="400" height="500" loading="lazy" decoding="async" />
+              </button>
+              <button class="gallery-item reveal" type="button" data-src="./Instagram_files/863421835_18249983089311543_7571437624163104184_n.jpg" aria-label="Powiększ zdjęcie: Plakat Halloween Zumba Party">
+                <img src="./Instagram_files/863421835_18249983089311543_7571437624163104184_n.jpg" alt="Plakat Halloween Zumba Party" width="400" height="500" loading="lazy" decoding="async" />
+              </button>
+              <button class="gallery-item reveal" type="button" data-src="./Instagram_files/794484733_18244192675311543_4228688217950702220_n.jpg" aria-label="Powiększ zdjęcie: El Baile Dance Academy - zajęcia grupowe">
+                <img src="./Instagram_files/794484733_18244192675311543_4228688217950702220_n.jpg" alt="El Baile Dance Academy - zajęcia grupowe" width="400" height="500" loading="lazy" decoding="async" />
+              </button>
+              <button class="gallery-item reveal" type="button" data-src="./Instagram_files/831049305_18247355716311543_1432347149036463040_n.jpg" aria-label="Powiększ zdjęcie: Noc Bibliotek w Ostrołęce">
+                <img src="./Instagram_files/831049305_18247355716311543_1432347149036463040_n.jpg" alt="Noc Bibliotek w Ostrołęce" width="400" height="500" loading="lazy" decoding="async" />
+              </button>
+              <button class="gallery-item reveal" type="button" data-src="./Instagram_files/807084296_18100360223305232_4392598296466747441_n.jpg" aria-label="Powiększ zdjęcie: Pokaz na osiedlu Łazek">
+                <img src="./Instagram_files/807084296_18100360223305232_4392598296466747441_n.jpg" alt="Pokaz na osiedlu Łazek" width="400" height="500" loading="lazy" decoding="async" />
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 4: Choreografie -->
+      <div class="tab-panel" id="tab-choreografie" role="tabpanel" aria-labelledby="btn-tab-choreografie" hidden>
+        <section class="section section--alt" id="wideo">
+          <div class="container">
+            <div class="section__header reveal">
+              <span class="section__eyebrow">Wideo</span>
+              <h2 class="section__title">Nasze <span class="gradient-text">choreografie</span></h2>
+              <p class="section__desc">Zobacz energię na żywo — przykładowa choreografia z naszego zespołu.</p>
+            </div>
+
+            <div class="video-wrapper reveal">
+              <iframe
+                src="https://www.youtube.com/embed/K5vty1H1qFU"
+                title="El Baile Dance Academy - Choreografia"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p class="video-fallback">
+              <a href="https://youtu.be/K5vty1H1qFU" target="_blank" rel="noopener noreferrer" class="inline-link">
+                <span>Obejrzyj bezpośrednio na YouTube ↗</span>
               </a>
-            </div>
+            </p>
           </div>
-
-          <div class="map-box">
-            <iframe
-              title="Mapa dojazdu - Ostrołęka"
-              src="https://www.google.com/maps?q=West+Site+Fitness+Club+Ostro%C5%82%C4%99ka&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-          </div>
-        </div>
-
-        <form class="contact-form reveal" id="contactForm">
-          <div class="form-group">
-            <label for="name">Imię</label>
-            <input type="text" id="name" name="name" placeholder="Twoje imię" required />
-          </div>
-          <div class="form-group">
-            <label for="email">E-mail lub Instagram</label>
-            <input type="text" id="email" name="email" placeholder="np. anna@example.com lub @anna" required />
-          </div>
-          <div class="form-group">
-            <label for="message">Wiadomość</label>
-            <textarea id="message" name="message" rows="4" placeholder="W czym możemy pomóc?" required></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary btn--full">Wyślij wiadomość (wersja pokazowa)</button>
-          <p class="form-status" id="formStatus" aria-live="polite"></p>
-        </form>
+        </section>
       </div>
-    </section>
 
-    <!-- FAQ Section -->
-    <section class="section section--alt" id="faq">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">Pytania</span>
-          <h2 class="section__title">Najczęstsze <span class="gradient-text">pytania (FAQ)</span></h2>
-        </div>
+      <!-- TAB 5: Wydarzenia -->
+      <div class="tab-panel" id="tab-wydarzenia" role="tabpanel" aria-labelledby="btn-tab-wydarzenia" hidden>
+        <section class="section" id="wydarzenie">
+          <div class="container">
+            <div class="event-banner reveal">
+              <div class="event-banner__content">
+                <div class="badge badge--ice">
+                  <span aria-hidden="true">❄️</span>
+                  <span>Wydarzenie dzisiaj • 12.12.2026</span>
+                </div>
+                <h2 class="event-banner__title">ICE ICE ZUMBA</h2>
+                <p class="event-banner__desc">
+                  Zimowy maraton taneczno-sportowy w Ostrołęce! Trzy godziny czystej energii, gorących rytmów
+                  i wspólnej zabawy z instruktorami ZIN.
+                </p>
 
-        <div class="faq-list">
-          <div class="faq-item reveal">
-            <button class="faq-question" aria-expanded="false">
-              <span>Jak zapisać się do stowarzyszenia lub na zajęcia?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Najszybciej napiszesz do nas w wiadomości prywatnej na Instagramie <strong>@el_baile_dance_academy</strong> lub bezpośrednio do instruktorek (<strong>@joanna__karkosa_zin</strong>, <strong>@m.barcewi_zin</strong>). Podamy aktualne terminy i szczegóły zapisów.</p>
+                <div class="event-meta">
+                  <div class="event-meta__item">
+                    <span class="event-meta__label">Data</span>
+                    <span class="event-meta__value">12 grudnia 2026</span>
+                  </div>
+                  <div class="event-meta__item">
+                    <span class="event-meta__label">Godziny</span>
+                    <span class="event-meta__value">18:00–21:00</span>
+                  </div>
+                  <div class="event-meta__item">
+                    <span class="event-meta__label">Miejsce</span>
+                    <span class="event-meta__value">Hala Sportowa, ul. Partyzantów 3, Ostrołęka</span>
+                  </div>
+                </div>
+
+                <div class="event-lineup">
+                  <span class="event-lineup__label">Prowadzący i goście:</span>
+                  <div class="event-lineup__chips">
+                    <span class="chip">Krzysztof Nowak</span>
+                    <span class="chip">Joanna Karkosa</span>
+                    <span class="chip">Natalia Kurowicka</span>
+                    <span class="chip">Marlena Barcewicz</span>
+                  </div>
+                </div>
+
+                <p class="event-banner__note">
+                  <span aria-hidden="true">🎟️</span>
+                  <span>Dla członków stowarzyszenia El Baile Dance Academy przewidziane są specjalne zniżki na wydarzenia klubowe.</span>
+                </p>
+                <div class="event-banner__actions">
+                  <a href="#dolacz" data-tab-link="tab-zajecia" class="btn btn--primary">Dołącz i skorzystaj ze zniżek</a>
+                  <a href="#kontakt" data-tab-link="tab-kontakt" class="btn btn--ghost">Zapytaj o wydarzenie</a>
+                </div>
+              </div>
             </div>
           </div>
-
-          <div class="faq-item reveal">
-            <button class="faq-question" aria-expanded="false">
-              <span>Czy muszę mieć doświadczenie w tańcu?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Nie! Członkiem naszego klubu może zostać każdy — niezależnie od wieku, poziomu zaawansowania czy wcześniejszego doświadczenia. Najważniejsze są chęci i dobra energia.</p>
-            </div>
-          </div>
-
-          <div class="faq-item reveal">
-            <button class="faq-question" aria-expanded="false">
-              <span>Gdzie odbywają się zajęcia i wydarzenia?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Regularne zajęcia odbywają się w <strong>West Site Fitness Club Ostrołęka</strong> w <strong>poniedziałki, środy i piątki o godz. 20:00</strong>. Większe wydarzenia i maratony (jak ICE ICE ZUMBA) organizowane są w obiektach sportowych na terenie miasta, m.in. w Hali Sportowej przy ul. Partyzantów 3.</p>
-            </div>
-          </div>
-
-          <div class="faq-item reveal">
-            <button class="faq-question" aria-expanded="false">
-              <span>Co daje członkostwo w El Baile Dance Academy?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Członkowie stowarzyszenia korzystają ze specjalnych zniżek na wydarzenia otwarte i maratony taneczne, a także współtworzą lokalną społeczność sportowo-taneczną w Ostrołęce.</p>
-            </div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- TAB 6: Kontakt & FAQ -->
+      <div class="tab-panel" id="tab-kontakt" role="tabpanel" aria-labelledby="btn-tab-kontakt" hidden>
+        <!-- Contact Section -->
+        <section class="section" id="kontakt">
+          <div class="container contact-grid">
+            <div class="contact-info reveal">
+              <span class="section__eyebrow">Kontakt</span>
+              <h2 class="section__title">Dołącz do <span class="gradient-text">El Baile</span></h2>
+              <p class="contact-info__desc">
+                Chcesz zostać członkiem klubu, zapytać o zajęcia lub współpracę przy wydarzeniach?
+                Napisz do nas lub odezwij się bezpośrednio na Instagramie.
+              </p>
+
+              <div class="contact-details">
+                <div class="contact-detail">
+                  <span class="contact-detail__label">Adres rejestrowy</span>
+                  <span class="contact-detail__value">ul. mjr. A. Denisiewicza 4 lok. 20, 07-410 Ostrołęka</span>
+                </div>
+                <div class="contact-detail">
+                  <span class="contact-detail__label">Instagram</span>
+                  <a href="https://www.instagram.com/el_baile_dance_academy/" target="_blank" rel="noopener noreferrer" class="contact-detail__link inline-link">
+                    <span>@el_baile_dance_academy ↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="map-box">
+                <iframe
+                  title="Mapa dojazdu - Ostrołęka"
+                  src="https://www.google.com/maps?q=West+Site+Fitness+Club+Ostro%C5%82%C4%99ka&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+            </div>
+
+            <form class="contact-form reveal" id="contactForm">
+              <div class="form-group">
+                <label for="name">Imię</label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Twoje imię" required />
+              </div>
+              <div class="form-group">
+                <label for="email">E-mail lub Instagram</label>
+                <input type="text" id="email" name="email" autocomplete="email" placeholder="np. anna@example.com lub @anna" required />
+              </div>
+              <div class="form-group">
+                <label for="message">Wiadomość</label>
+                <textarea id="message" name="message" rows="4" placeholder="W czym możemy pomóc?" required></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full">Wyślij wiadomość (wersja pokazowa)</button>
+              <p class="form-status" id="formStatus" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section section--alt" id="faq">
+          <div class="container">
+            <div class="section__header reveal">
+              <span class="section__eyebrow">Pytania</span>
+              <h2 class="section__title">Najczęstsze <span class="gradient-text">pytania (FAQ)</span></h2>
+            </div>
+
+            <div class="faq-list">
+              <div class="faq-item reveal">
+                <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-1">
+                  <span>Jak zapisać się do stowarzyszenia lub na zajęcia?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="faq-answer-1">
+                  <div class="faq-answer__inner">
+                    <p>Najszybciej napiszesz do nas w wiadomości prywatnej na Instagramie <strong>@el_baile_dance_academy</strong> lub bezpośrednio do instruktorek (<strong>@joanna__karkosa_zin</strong>, <strong>@m.barcewi_zin</strong>). Podamy aktualne terminy i szczegóły zapisów.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item reveal">
+                <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2">
+                  <span>Czy muszę mieć doświadczenie w tańcu?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="faq-answer-2">
+                  <div class="faq-answer__inner">
+                    <p>Nie! Członkiem naszego klubu może zostać każdy — niezależnie od wieku, poziomu zaawansowania czy wcześniejszego doświadczenia. Najważniejsze są chęci i dobra energia.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item reveal">
+                <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3">
+                  <span>Gdzie odbywają się zajęcia i wydarzenia?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="faq-answer-3">
+                  <div class="faq-answer__inner">
+                    <p>Regularne zajęcia odbywają się w <strong>West Site Fitness Club Ostrołęka</strong> w <strong>poniedziałki, środy i piątki o godz. 20:00</strong>. Większe wydarzenia i maratony (jak ICE ICE ZUMBA) organizowane są w obiektach sportowych na terenie miasta, m.in. w Hali Sportowej przy ul. Partyzantów 3.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item reveal">
+                <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-4">
+                  <span>Co daje członkostwo w El Baile Dance Academy?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="faq-answer-4">
+                  <div class="faq-answer__inner">
+                    <p>Członkowie stowarzyszenia korzystają ze specjalnych zniżek na wydarzenia otwarte i maratony taneczne, a także współtworzą lokalną społeczność sportowo-taneczną w Ostrołęce.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -532,20 +553,29 @@
         <a href="#wideo" data-tab-link="tab-choreografie">Choreografie</a>
         <a href="#wydarzenie" data-tab-link="tab-wydarzenia">Wydarzenia</a>
         <a href="#kontakt" data-tab-link="tab-kontakt">Kontakt &amp; FAQ</a>
-        <a href="https://www.instagram.com/el_baile_dance_academy/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://www.instagram.com/el_baile_dance_academy/" target="_blank" rel="noopener noreferrer" class="inline-link">
+          <span>Instagram ↗</span>
+        </a>
       </div>
     </div>
   </footer>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox__close" id="lightboxClose" aria-label="Zamknij podgląd">×</button>
-    <img src="" alt="Podgląd zdjęcia" class="lightbox__img" id="lightboxImg" />
-  </div>
+  <dialog class="lightbox" id="lightbox" aria-label="Podgląd zdjęcia">
+    <div class="lightbox__frame">
+      <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Zamknij podgląd">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <img src="" alt="Podgląd zdjęcia" class="lightbox__img" id="lightboxImg" />
+    </div>
+  </dialog>
 
   <!-- Floating Quick Contact -->
   <a href="https://www.instagram.com/el_baile_dance_academy/" target="_blank" rel="noopener noreferrer" class="floating-ig" aria-label="Napisz na Instagramie">
-    <span>💬</span> Napisz na IG
+    <span aria-hidden="true">💬</span> Napisz na IG
   </a>
 
   <script src="script.js"></script>
