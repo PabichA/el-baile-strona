@@ -34,12 +34,54 @@
       </a>
 
       <nav class="navbar__links" id="navLinks" role="tablist" aria-label="Sekcje strony">
-        <button class="tab-btn is-active" id="btn-tab-o-nas" type="button" role="tab" aria-selected="true" aria-controls="tab-o-nas" tabindex="0" data-tab="tab-o-nas">O nas</button>
-        <button class="tab-btn" id="btn-tab-zajecia" type="button" role="tab" aria-selected="false" aria-controls="tab-zajecia" tabindex="-1" data-tab="tab-zajecia">Zajęcia</button>
-        <button class="tab-btn" id="btn-tab-galeria" type="button" role="tab" aria-selected="false" aria-controls="tab-galeria" tabindex="-1" data-tab="tab-galeria">Galeria</button>
-        <button class="tab-btn" id="btn-tab-choreografie" type="button" role="tab" aria-selected="false" aria-controls="tab-choreografie" tabindex="-1" data-tab="tab-choreografie">Choreografie</button>
-        <button class="tab-btn" id="btn-tab-wydarzenia" type="button" role="tab" aria-selected="false" aria-controls="tab-wydarzenia" tabindex="-1" data-tab="tab-wydarzenia">Wydarzenia</button>
-        <button class="tab-btn" id="btn-tab-kontakt" type="button" role="tab" aria-selected="false" aria-controls="tab-kontakt" tabindex="-1" data-tab="tab-kontakt">Kontakt &amp; FAQ</button>
+        <button class="tab-btn is-active" id="btn-tab-o-nas" type="button" role="tab" aria-selected="true" aria-controls="tab-o-nas" tabindex="0" data-tab="tab-o-nas">
+          <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          </svg>
+          <span class="tab-btn__label-full">O nas</span>
+          <span class="tab-btn__label-short" aria-hidden="true">O nas</span>
+        </button>
+        <button class="tab-btn" id="btn-tab-zajecia" type="button" role="tab" aria-selected="false" aria-controls="tab-zajecia" tabindex="-1" data-tab="tab-zajecia">
+          <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span class="tab-btn__label-full">Zajęcia</span>
+          <span class="tab-btn__label-short" aria-hidden="true">Zajęcia</span>
+        </button>
+        <button class="tab-btn" id="btn-tab-galeria" type="button" role="tab" aria-selected="false" aria-controls="tab-galeria" tabindex="-1" data-tab="tab-galeria">
+          <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+          <span class="tab-btn__label-full">Galeria</span>
+          <span class="tab-btn__label-short" aria-hidden="true">Galeria</span>
+        </button>
+        <button class="tab-btn" id="btn-tab-choreografie" type="button" role="tab" aria-selected="false" aria-controls="tab-choreografie" tabindex="-1" data-tab="tab-choreografie">
+          <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 3 20 12 6 21 6 3" />
+          </svg>
+          <span class="tab-btn__label-full">Choreografie</span>
+          <span class="tab-btn__label-short" aria-hidden="true">Choreo</span>
+        </button>
+        <button class="tab-btn" id="btn-tab-wydarzenia" type="button" role="tab" aria-selected="false" aria-controls="tab-wydarzenia" tabindex="-1" data-tab="tab-wydarzenia">
+          <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span class="tab-btn__label-full">Wydarzenia</span>
+          <span class="tab-btn__label-short" aria-hidden="true">Eventy</span>
+        </button>
+        <button class="tab-btn" id="btn-tab-kontakt" type="button" role="tab" aria-selected="false" aria-controls="tab-kontakt" tabindex="-1" data-tab="tab-kontakt">
+          <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="tab-btn__label-full">Kontakt &amp; FAQ</span>
+          <span class="tab-btn__label-short" aria-hidden="true">Kontakt</span>
+        </button>
       </nav>
     </div>
   </header>
