@@ -341,6 +341,19 @@ const EXCLUDED_IPS = [];
   }
 })();
 
+// Scroll-to-top button
+const scrollTopBtn = document.getElementById("scrollTopBtn");
+if (scrollTopBtn) {
+  const syncScrollTopVisibility = () => {
+    scrollTopBtn.classList.toggle("is-visible", window.scrollY > 360);
+  };
+  syncScrollTopVisibility();
+  window.addEventListener("scroll", syncScrollTopVisibility, { passive: true });
+  scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  });
+}
+
 // Demo contact form
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
