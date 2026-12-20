@@ -86,13 +86,93 @@ if (heroVideo) {
   });
 }
 
+// Date-driven event calendar (Hero badge + Wydarzenia status badges)
+function syncEventCalendar() {
+  const now = new Date();
+  const todayIso = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+
+  const formatPlDate = (iso) => {
+    const [y, m, d] = iso.split("-");
+    return `${d}.${m}.${y}`;
+  };
+
+  const eventElements = Array.from(document.querySelectorAll("[data-event-date]"))
+    .filter((el) => /^\d{4}-\d{2}-\d{2}$/.test(el.getAttribute("data-event-date") || ""))
+    .sort((a, b) => a.getAttribute("data-event-date").localeCompare(b.getAttribute("data-event-date")));
+
+  const upcoming = [];
+
+  eventElements.forEach((el) => {
+    const iso = el.getAttribute("data-event-date");
+    const formatted = formatPlDate(iso);
+    const title =
+      el.getAttribute("data-event-title") ||
+      el.querySelector(".event-banner__title")?.textContent?.trim() ||
+      "Wydarzenie";
+    const badge = el.querySelector("[data-event-badge]");
+    const badgeIcon = el.querySelector("[data-event-badge-icon]");
+    const badgeText = el.querySelector("[data-event-badge-text]");
+
+    if (iso < todayIso) {
+      el.classList.add("is-past");
+      if (badge) {
+        badge.classList.remove("badge--ice");
+        badge.classList.add("badge--archive");
+      }
+      if (badgeIcon) badgeIcon.textContent = "📅";
+      if (badgeText) badgeText.textContent = `Odbyło się ${formatted} • archiwalne`;
+    } else if (iso === todayIso) {
+      el.classList.remove("is-past");
+      if (badge) {
+        badge.classList.add("badge--ice");
+        badge.classList.remove("badge--archive");
+      }
+      if (badgeIcon) badgeIcon.textContent = "❄️";
+      if (badgeText) badgeText.textContent = `Wydarzenie dzisiaj • ${formatted}`;
+      upcoming.push({ iso, formatted, title, isToday: true });
+    } else {
+      el.classList.remove("is-past");
+      if (badge) {
+        badge.classList.add("badge--ice");
+        badge.classList.remove("badge--archive");
+      }
+      if (badgeIcon) badgeIcon.textContent = "❄️";
+      if (badgeText) badgeText.textContent = `Nadchodzące wydarzenie • ${formatted}`;
+      upcoming.push({ iso, formatted, title, isToday: false });
+    }
+  });
+
+  const heroBadge = document.getElementById("heroEventBadge");
+  const heroBadgeText = document.getElementById("heroEventBadgeText");
+  if (heroBadge && heroBadgeText) {
+    const nextEvent = upcoming[0];
+    if (nextEvent) {
+      heroBadge.classList.add("badge--live");
+      heroBadge.classList.remove("badge--club");
+      heroBadgeText.textContent = nextEvent.isToday
+        ? `Dziś ${nextEvent.formatted} • ${nextEvent.title} w Ostrołęce`
+        : `${nextEvent.formatted} • ${nextEvent.title} w Ostrołęce`;
+    } else {
+      heroBadge.classList.remove("badge--live");
+      heroBadge.classList.add("badge--club");
+      heroBadgeText.textContent = "Zumba w Ostrołęce • Pon, Śr, Pt 20:00";
+    }
+  }
+}
+
+syncEventCalendar();
+
 // Tabs switching + URL hash history
 const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
 const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
 const navbar = document.getElementById("navbar");
 
 const TAB_TO_HASH = {
-  "tab-o-nas": "#o-nas",
+  "tab-o-nas": "#hero",
   "tab-zajecia": "#zajecia",
   "tab-galeria": "#galeria",
   "tab-choreografie": "#choreografie",
@@ -276,7 +356,7 @@ if (lightbox && lightboxImg && typeof lightbox.showModal === "function") {
     if (e.target === lightbox) closeLightbox();
   });
   lightbox.addEventListener("close", () => {
-    lightboxImg.src = "";
+    lightboxImg.removeAttribute("src");
     lastLightboxTrigger?.focus();
     lastLightboxTrigger = null;
   });

@@ -40,7 +40,7 @@
             <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
           </svg>
           <span class="tab-btn__label-full">O nas</span>
-          <span class="tab-btn__label-short" aria-hidden="true">O nas</span>
+          <span class="tab-btn__label-short">O nas</span>
         </button>
         <button class="tab-btn tab-btn--cta" id="btn-tab-zajecia" type="button" role="tab" aria-selected="false" aria-controls="tab-zajecia" tabindex="-1" data-tab="tab-zajecia">
           <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -50,7 +50,7 @@
             <line x1="3" y1="10" x2="21" y2="10" />
           </svg>
           <span class="tab-btn__label-full">Zajęcia</span>
-          <span class="tab-btn__label-short" aria-hidden="true">Zajęcia</span>
+          <span class="tab-btn__label-short">Zajęcia</span>
         </button>
         <button class="tab-btn" id="btn-tab-galeria" type="button" role="tab" aria-selected="false" aria-controls="tab-galeria" tabindex="-1" data-tab="tab-galeria">
           <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -59,28 +59,28 @@
             <path d="m21 15-5-5L5 21" />
           </svg>
           <span class="tab-btn__label-full">Galeria</span>
-          <span class="tab-btn__label-short" aria-hidden="true">Galeria</span>
+          <span class="tab-btn__label-short">Galeria</span>
         </button>
         <button class="tab-btn" id="btn-tab-choreografie" type="button" role="tab" aria-selected="false" aria-controls="tab-choreografie" tabindex="-1" data-tab="tab-choreografie">
           <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="6 3 20 12 6 21 6 3" />
           </svg>
           <span class="tab-btn__label-full">Choreografie</span>
-          <span class="tab-btn__label-short" aria-hidden="true">Choreo</span>
+          <span class="tab-btn__label-short">Choreo</span>
         </button>
         <button class="tab-btn" id="btn-tab-wydarzenia" type="button" role="tab" aria-selected="false" aria-controls="tab-wydarzenia" tabindex="-1" data-tab="tab-wydarzenia">
           <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
           <span class="tab-btn__label-full">Wydarzenia</span>
-          <span class="tab-btn__label-short" aria-hidden="true">Eventy</span>
+          <span class="tab-btn__label-short">Eventy</span>
         </button>
         <button class="tab-btn" id="btn-tab-kontakt" type="button" role="tab" aria-selected="false" aria-controls="tab-kontakt" tabindex="-1" data-tab="tab-kontakt">
           <svg class="tab-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
           </svg>
           <span class="tab-btn__label-full">Kontakt &amp; FAQ</span>
-          <span class="tab-btn__label-short" aria-hidden="true">Kontakt</span>
+          <span class="tab-btn__label-short">Kontakt</span>
         </button>
       </nav>
     </div>
@@ -106,9 +106,9 @@
           </div>
           <div class="container hero__grid">
             <div class="hero__content">
-              <div class="badge badge--live">
+              <div class="badge badge--live" id="heroEventBadge">
                 <span class="badge__dot" aria-hidden="true"></span>
-                <span>Dziś 12.12.2026 • ICE ICE ZUMBA w Ostrołęce</span>
+                <span id="heroEventBadgeText">Zumba w Ostrołęce • Pon, Śr, Pt 20:00</span>
               </div>
               <h1 class="hero__title">
                 Rozwijamy pasję do <span class="gradient-text">tańca</span> w Ostrołęce i okolicach
@@ -266,7 +266,7 @@
 
             <div class="schedule-box reveal">
               <div class="schedule-box__header">
-                <h3>West Site <span class="gradient-text">Fitness Club Ostrołęka</span></h3>
+                <h3>Zumba <span class="gradient-text">Fitness</span></h3>
               </div>
               <div class="schedule-grid">
                 <div class="schedule-day">
@@ -405,24 +405,33 @@
             <div class="section__header reveal">
               <span class="section__eyebrow">Wideo</span>
               <h2 class="section__title">Nasze <span class="gradient-text">choreografie</span></h2>
-              <p class="section__desc">Zobacz energię na żywo — przykładowa choreografia z naszego zespołu.</p>
+              <p class="section__desc">Zobacz energię na żywo</p>
             </div>
 
             <div class="video-wrapper reveal">
               <iframe
-                src="https://www.youtube.com/embed/K5vty1H1qFU"
-                title="El Baile Dance Academy - Choreografia"
+                src="https://www.youtube.com/embed/FV-6tw_TJBE"
+                title="Cool Down Zumba | Paid to Exist — Zumba Ostrołęka - Joanna Karkosa"
                 loading="lazy"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen>
               </iframe>
             </div>
-            <p class="video-fallback">
-              <a href="https://youtu.be/K5vty1H1qFU" target="_blank" rel="noopener noreferrer" class="inline-link">
-                <span>Obejrzyj bezpośrednio na YouTube ↗</span>
+            <div class="video-cta reveal">
+              <a
+                href="https://www.youtube.com/@zumba-asia_karkosa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--youtube">
+                <svg class="btn--youtube__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" />
+                  <polygon fill="#b30014" points="9.545,15.568 15.818,12 9.545,8.432" />
+                </svg>
+                <span>Więcej choreografii na naszym kanale YouTube</span>
+                <span class="btn--youtube__arrow" aria-hidden="true">↗</span>
               </a>
-            </p>
+            </div>
           </div>
         </section>
 
@@ -436,11 +445,11 @@
       <div class="tab-panel" id="tab-wydarzenia" role="tabpanel" aria-labelledby="btn-tab-wydarzenia" hidden>
         <section class="section" id="wydarzenie">
           <div class="container">
-            <div class="event-banner reveal">
+            <div class="event-banner reveal" data-event-date="2026-12-12" data-event-title="ICE ICE ZUMBA">
               <div class="event-banner__content">
-                <div class="badge badge--ice">
-                  <span aria-hidden="true">❄️</span>
-                  <span>Wydarzenie dzisiaj • 12.12.2026</span>
+                <div class="badge badge--ice" data-event-badge>
+                  <span data-event-badge-icon aria-hidden="true">❄️</span>
+                  <span data-event-badge-text>Wydarzenie • 12.12.2026</span>
                 </div>
                 <h2 class="event-banner__title">ICE ICE ZUMBA</h2>
                 <p class="event-banner__desc">
@@ -508,7 +517,7 @@
               <div class="contact-details">
                 <div class="contact-detail">
                   <span class="contact-detail__label">Adres rejestrowy</span>
-                  <span class="contact-detail__value">ul. mjr. A. Denisiewicza 4 lok. 20, 07-410 Ostrołęka</span>
+                  <span class="contact-detail__value">ul. mjr. A. Denisiewicza 4 lok. 20, 07&#8209;410 Ostrołęka</span>
                 </div>
                 <div class="contact-detail">
                   <span class="contact-detail__label">Instagram</span>
@@ -641,7 +650,7 @@
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
-      <img src="" alt="Podgląd zdjęcia" class="lightbox__img" id="lightboxImg" />
+      <img alt="Podgląd zdjęcia" class="lightbox__img" id="lightboxImg" />
     </div>
   </dialog>
 
